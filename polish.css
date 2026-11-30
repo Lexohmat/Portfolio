@@ -69,3 +69,67 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
 /* Campaign heading: category above title, matching the LCMD hierarchy. */
 .feature.dreso .project-copy .case-title{display:flex;flex-direction:column;gap:8px}
 .feature.dreso .project-copy .case-title h3{margin:0;line-height:1.1}
+
+/* The corner is cut from the printed surface so keyboard focus can surround the link. */
+.intro .cut-cta,
+.feature .project-copy .cut-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 38px 10px 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #211335;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.cut-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #a78bfa;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.cut-cta:hover::before { background: #bca7ff; }
+.cut-cta:focus-visible { outline: 3px solid #8a63e6; outline-offset: 3px; }
+.cut-cta::after,
+.skill-icon::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  mask: url("assets/accent-screen.svg") right bottom / contain no-repeat;
+  -webkit-mask: url("assets/accent-screen.svg") right bottom / contain no-repeat;
+}
+.cut-cta::after {
+  width: 35px;
+  height: 35px;
+  background: #211335;
+}
+.skill-icon { position: relative; overflow: hidden; }
+.skill-icon::before {
+  width: 22px;
+  height: 22px;
+  background: #a78bfa;
+  opacity: .7;
+}
+.skill-icon svg { position: relative; }
+.case-info { container-type: inline-size; }
+.feature .case-actions { min-height: 48px; }
+.feature .case-actions > .cut-cta { position: absolute; top: 0; right: 0; }
+.feature .project-copy .case-actions summary { min-height: 48px; max-width: calc(100% - 195px); }
+@container (max-width: 385px) {
+  .feature .case-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .feature .case-actions > .cut-cta { position: relative; }
+  .feature .project-copy .case-actions summary { max-width: 100%; }
+}

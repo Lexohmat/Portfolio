@@ -67,7 +67,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else queueMicrotask(startScrollMotion);
 const editorialStyles=document.createElement('link');editorialStyles.rel='stylesheet';editorialStyles.href='editorial.css';document.head.append(editorialStyles);
 const accentStyles=document.createElement('link');accentStyles.rel='stylesheet';accentStyles.href='accent.css';document.head.append(accentStyles);
-const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=case-heading-2';document.head.append(polishStyles);
+const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=halftone-1';document.head.append(polishStyles);
 document.querySelectorAll('.feature').forEach(feature=>{
  const copy=feature.querySelector('.project-copy'),art=feature.querySelector('.lcmd-art,.dreso-art');
  const label=document.createElement('div');label.className='case-title';const meta=copy.querySelector('.eyebrow');meta.className='case-meta';if(art.matches('.lcmd-art')){feature.classList.add('lcmd-project');copy.classList.add('lcmd-copy');label.append(meta,copy.querySelector('h3'))}else{label.append(meta,copy.querySelector('h3'))};
@@ -75,7 +75,6 @@ document.querySelectorAll('.feature').forEach(feature=>{
  const actions=document.createElement('div');actions.className='case-actions';actions.append(copy.querySelector('details'),copy.querySelector('.text-link'));
  copy.querySelector('.tags')?.remove();
  info.append(actions);copy.replaceChildren(label,info);
- const link=copy.querySelector('.text-link');link.classList.add('seal-link');link.innerHTML='Website<br>ansehen';
 });
 const shared=document.querySelector('.shared');shared.querySelector('summary').textContent='Projekt im Detail';
 const sharedTitle=document.createElement('span');sharedTitle.className='shared-label';sharedTitle.textContent='Drei Projekte. Von der Konzeption bis zur Pflege.';shared.before(sharedTitle);
