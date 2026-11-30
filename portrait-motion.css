@@ -1,4 +1,4 @@
-/* One image coordinate system keeps the moving hand and eye strip registered with the print. */
+/* One image coordinate system keeps the moving hand and full face slice registered with the print. */
 #about .portrait.portrait-collage{background:#a485ff;isolation:isolate}
 #about .portrait-collage::before,#about .portrait-collage::after{display:none}
 #about .portrait-collage .portrait-art{position:absolute;inset:0;width:100%;height:100%;display:block}

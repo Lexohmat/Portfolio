@@ -1,4 +1,4 @@
-/* First scroll resolves the hand and eye strip as one layer; native sticky releases at its end. */
+/* First scroll resolves the hand and full face slice as one layer; native sticky releases at its end. */
 (()=>{
  'use strict';
  const about=document.querySelector('#about');
@@ -13,7 +13,7 @@
   track.classList.toggle('is-active',active);
   const distance=track.offsetHeight-about.offsetHeight;
   const p=active?clamp((16-track.getBoundingClientRect().top)/Math.max(1,distance)):1;
-  if(p!==last){layer.style.transform=`translateX(${-145*(1-p)}px)`;last=p}
+  if(p!==last){layer.style.transform=`translateX(${-180*(1-p)}px)`;last=p}
   about.dataset.portraitProgress=p.toFixed(3);
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
@@ -24,7 +24,7 @@
  }
  async function prepare(){
   try{
-   await Promise.all(['portrait-halftone.jpg','portrait-clean-plate.jpg'].map(async file=>{
+   await Promise.all(['portrait-halftone.jpg'].map(async file=>{
     const image=new Image();image.src=new URL(`assets/${file}`,document.baseURI).href;
     await image.decode();
    }));
