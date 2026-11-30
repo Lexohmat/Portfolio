@@ -158,3 +158,22 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
 .feature .project-copy .case-section + .case-result {
   margin-top: 24px;
 }
+
+/* Shared WordPress case follows the same section rhythm as the featured cases. */
+.shared .shared-intro,
+.shared .case-section { margin-top: 24px; }
+.shared h4 {
+  margin: 0 0 8px;
+  color: #211b29;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.shared .disclosure-content .shared-intro p,
+.shared .disclosure-content .case-section p {
+  margin: 0;
+  max-width: 70ch;
+  line-height: 1.75;
+}
+.shared .disclosure-content .case-section p + p { margin-top: 12px; }
+.shared .disclosure-content .case-result { margin-top: 24px; max-width: 70ch; }
