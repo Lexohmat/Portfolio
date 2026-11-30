@@ -2,8 +2,42 @@ const skills=[['◎','Web Strategy & UX','Nutzerinterviews, Informationsarchitek
 document.querySelector('#skillcards').innerHTML=skills.map(([i,t,d])=>`<article class="skill"><span class="skill-icon" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
 const projects=[['epea','EPEA','Kreislauffähiges Bauen beginnt in der Gebäudeplanung. Ein individueller Materialpass dokumentiert Materialwerte und verbaute Baustoffe.'],['healthy','Healthy Printing','Gesundheitsverträgliche Druckprodukte und geeignete Lieferanten sichtbar machen und miteinander verbinden.'],['anchor','Anchor Decisions','Entscheidungen strukturiert vorbereiten, Beteiligte einbinden, Entscheidungswege dokumentieren und Verzögerungen reduzieren.']];
 document.querySelector('#wordpress').innerHTML=projects.map(([id,t,d])=>`<article class="project"><button class="preview" data-image="${id}" aria-label="${t}: vollständige Website-Vorschau öffnen"><img loading="lazy" src="assets/${id}.png" alt="Website von ${t}"></button><div class="project-body"><span class="eyebrow">WORDPRESS · LANDINGPAGE</span><h3>${t}</h3><p>${d}</p></div></article>`).join('');
-const groups=[['Design & Content',['Figma','Adobe XD','Photoshop','Canva','Premiere Pro']],['CMS & Website Management',['TYPO3','WordPress','Webflow','SharePoint']],['Analytics, Tracking & SEO',['Google Analytics / GA4','Google Tag Manager','Google Search Console','PageSpeed Insights']],['AI & Digital Workflows',['Codex','Claude AI','Nano Banana','Kling','Higgsfield']]];
-document.querySelector('#toolgroups').innerHTML=groups.map(([t,items])=>`<div class="tool-row"><h3>${t}</h3><div class="tool-list">${items.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+const groups = [
+  ['UX & Analytics', [
+    ['Figma', 'figma.com'], ['Google Analytics 4', 'analytics.google.com'],
+    ['Google Tag Manager', 'tagmanager.google.com'], ['Hotjar', 'hotjar.com']
+  ]],
+  ['Web & CMS', [
+    ['TYPO3', 'typo3.org'], ['WordPress', 'wordpress.org'],
+    ['Webflow', 'webflow.com'], ['SharePoint', 'microsoft.com']
+  ]],
+  ['Digital Marketing & Content', [
+    ['LinkedIn Campaign Manager', 'linkedin.com'], ['Google Ads', 'ads.google.com'],
+    ['Adobe Photoshop', 'photoshop.adobe.com'], ['Adobe Premiere Pro', 'premiere.adobe.com']
+  ]],
+  ['AI & Workflow Innovation', [
+    ['Claude', 'claude.ai'], ['Codex', 'openai.com'],
+    ['Kling AI', 'klingai.com'], ['Higgsfield', 'higgsfield.ai']
+  ]]
+];
+document.querySelector('#toolgroups').innerHTML = groups.map(([title, items], index) => `
+  <div class="tool-row">
+    <h3><span class="tool-number">${String(index + 1).padStart(2, '0')}</span> ${title}</h3>
+    <div class="tool-list">
+      ${items.map(([name, domain]) => `<span class="tool-item">
+        <span class="tool-logo" aria-hidden="true">
+          <span class="tool-initial">${name.split(' ').map(word => word[0]).slice(0, 2).join('')}</span>
+          <img src="https://www.google.com/s2/favicons?domain=${domain}&amp;sz=64" alt="" width="24" height="24" loading="lazy" decoding="async">
+        </span>
+        <span class="tool-name">${name}</span>
+      </span>`).join('')}
+    </div>
+  </div>`).join('');
+document.querySelectorAll('#tools .tool-logo img').forEach(image => {
+  image.addEventListener('load', () => image.parentElement.classList.add('logo-loaded'));
+  image.addEventListener('error', () => image.remove());
+  if (image.complete && image.naturalWidth) image.parentElement.classList.add('logo-loaded');
+});
 const viewer=document.querySelector('#viewer');
 const refinementStyles=document.createElement('link');refinementStyles.rel='stylesheet';refinementStyles.href='refinements.css?v=portrait-studio-1';document.head.append(refinementStyles);
 // Studio portrait uses one responsive image without duplicate exposure layers.
@@ -67,7 +101,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else queueMicrotask(startScrollMotion);
 const editorialStyles=document.createElement('link');editorialStyles.rel='stylesheet';editorialStyles.href='editorial.css';document.head.append(editorialStyles);
 const accentStyles=document.createElement('link');accentStyles.rel='stylesheet';accentStyles.href='accent.css';document.head.append(accentStyles);
-const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=wordpress-copy-1';document.head.append(polishStyles);
+const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=tools-grid-1';document.head.append(polishStyles);
 document.querySelectorAll('.feature').forEach(feature=>{
  const copy=feature.querySelector('.project-copy'),art=feature.querySelector('.lcmd-art,.dreso-art');
  const label=document.createElement('div');label.className='case-title';const meta=copy.querySelector('.eyebrow');meta.className='case-meta';if(art.matches('.lcmd-art')){feature.classList.add('lcmd-project');copy.classList.add('lcmd-copy');label.append(meta,copy.querySelector('h3'))}else{label.append(meta,copy.querySelector('h3'))};
@@ -78,7 +112,7 @@ document.querySelectorAll('.feature').forEach(feature=>{
 });
 const shared=document.querySelector('.shared');shared.querySelector('summary').textContent='Projekt im Detail';
 const sharedTitle=document.createElement('span');sharedTitle.className='shared-label';sharedTitle.textContent='Drei Projekte. Von der Konzeption bis zur Pflege.';shared.before(sharedTitle);
-document.querySelectorAll('.eyebrow').forEach(el=>el.remove());
+document.querySelectorAll('.eyebrow').forEach(el=>{if(!el.closest('#tools'))el.remove()});
 // Image-only lightbox with a persistent, accessible close target.
 viewer.querySelector('.close').innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
 viewer.querySelector('.close').setAttribute('title','Schließen (Esc)');

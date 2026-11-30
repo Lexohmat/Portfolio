@@ -177,3 +177,90 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
 }
 .shared .disclosure-content .case-section p + p { margin-top: 12px; }
 .shared .disclosure-content .case-result { margin-top: 24px; max-width: 70ch; }
+
+/* Compact toolkit grid, scoped to the existing tools section. */
+#tools .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #b3b1ba;
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+#tools #toolgroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+#tools .tool-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0 0;
+  min-width: 0;
+}
+#tools .tool-row h3 {
+  color: #f4f3f0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+#tools .tool-number {
+  color: var(--accent);
+  font-size: 12px;
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+#tools .tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+#tools .tool-list .tool-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 66px;
+  min-width: 0;
+}
+#tools .tool-list .tool-logo,
+#tools .tool-list .tool-name,
+#tools .tool-list .tool-initial {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+#tools .tool-list .tool-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  position: relative;
+}
+#tools .tool-logo img {
+  display: block;
+  object-fit: contain;
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  opacity: 0;
+}
+#tools .logo-loaded img { opacity: 1; }
+#tools .logo-loaded .tool-initial { visibility: hidden; }
+#tools .tool-list .tool-initial { color: var(--accent); font-size: 12px; }
+#tools .tool-list .tool-name {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  #tools #toolgroups { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 380px) {
+  #tools .tool-list .tool-item { padding: 8px; gap: 7px; }
+  #tools .tool-list .tool-name { font-size: 13px; overflow-wrap: anywhere; }
+}
