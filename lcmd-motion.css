@@ -9,3 +9,30 @@
 @media(prefers-reduced-motion:reduce){.hero-stage.lcmd-active>img{opacity:1}.hero-stage.lcmd-active .lcmd-motion{display:none}}
 /* Width/height attributes reserve the intrinsic ratio; CSS sizes all three images responsively. */
 .hero-stage>img.hero-main,.hero-stage>img.hero-status,.hero-stage>img.hero-float{height:auto}
+
+/* Artwork and description share one pinned, scroll-driven sequence. */
+.lcmd-scroll-track{position:relative}
+/* A real content spacer gives sticky its travel range; parent padding does not. */
+.lcmd-scroll-track.lcmd-scroll-enabled::after{content:"";display:block;height:clamp(560px,120svh,1200px)}
+.feature .lcmd-scroll-enabled>.lcmd-pin{position:sticky;top:16px}
+
+.feature .lcmd-art .hero-float,.feature .lcmd-art .hero-status{animation:none!important;transform:none}
+@media(prefers-reduced-motion:reduce){
+ .lcmd-scroll-track.lcmd-scroll-enabled::after{display:none}
+ .feature .lcmd-scroll-enabled>.lcmd-pin{position:relative;top:auto}
+ .feature .lcmd-scroll-enabled .hero-stage{max-width:980px!important}
+ .feature .lcmd-pin>.project-copy{opacity:1!important}
+}
+
+/* Compact hierarchy, scoped to LCMD. Opacity follows scroll without an extra easing delay. */
+.feature.lcmd-project .project-copy.lcmd-copy{padding:24px var(--content-pad);gap:20px 32px;transition:none}
+.feature.lcmd-project .lcmd-copy .case-title{display:flex;flex-direction:column;gap:8px}
+.feature.lcmd-project .lcmd-copy .case-title h3{margin:0;line-height:1.1}
+.feature.lcmd-project .lcmd-copy .case-meta{font-size:12px;line-height:1.5;letter-spacing:.05em}
+.feature.lcmd-project .lcmd-copy .case-info>p{margin:0;line-height:1.5}
+.feature.lcmd-project .lcmd-copy .case-actions{margin-top:16px}
+.feature.lcmd-project .lcmd-copy:focus-within{opacity:1!important}
+@media(max-width:600px){
+ .feature.lcmd-project .project-copy.lcmd-copy{padding:20px var(--content-pad);gap:16px}
+ .feature.lcmd-project .lcmd-copy .case-actions{margin-top:12px}
+}

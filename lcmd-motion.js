@@ -1,13 +1,16 @@
-/* LCMD: one interruptible timeline. Default HTML is the complete original artwork. */
+/* LCMD: native sticky scrolling drives the original artwork timeline in both directions. */
 (() => {
  'use strict';
  const stage=document.querySelector('.lcmd-art .hero-stage');
  const artwork=window.LCMD_ARTWORK;
- if(!stage||!artwork||!('IntersectionObserver' in window))return;
+ if(!stage||!artwork)return;
+ const hero=stage.closest('.lcmd-art');
+ const copy=hero.closest('.feature').querySelector('.project-copy');
+ if(!copy)return;
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
  const originals=[stage.querySelector('img.hero-main'),stage.querySelector('img.hero-status'),stage.querySelector('img.hero-float')];
  if(originals.some(image=>!image))return;
- const NS='http://www.w3.org/2000/svg',TOTAL=3200;
+ const NS='http://www.w3.org/2000/svg',TOTAL=2220;
  // Browser scroll restoration can run before the existing page adds its skill cards/CSS.
  // Settle a direct project link after that layout, unless the visitor has already navigated.
  const directProjectLink=location.hash==='#projects';
@@ -18,8 +21,8 @@
   if(directProjectLink&&!visitorNavigated&&location.hash==='#projects')document.querySelector('#projects')?.scrollIntoView({block:'start',behavior:'instant'});
  }
  window.addEventListener('pageshow',alignProjectLink,{once:true});
- let ready=false,started=false,finished=false,elapsed=0,previous=null,raf=0,dwell=0,dwellStart=0;
- let observer,resizeObserver,views=[];
+ let ready=false,failed=false,raf=0,needsLayout=true,lastTime=-1;
+ let track,pin,resizeObserver,views=[];
  const clamp=x=>Math.max(0,Math.min(1,x));
  const progress=(t,start,duration)=>clamp((t-start)/duration);
  const node=(tag,attrs={},parent)=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));parent?.append(el);return el};
@@ -70,8 +73,8 @@
  }
  function render(t){
   bars.forEach(bar=>{const width=bar.width*progress(t,bar.delay,650);bar.box.setAttribute('width',width);bar.cut.setAttribute('width',width)});
-  status.style.opacity=progress(t,2100,180);
-  const sweep=progress(t,2230,850),[cx,cy]=artwork.status.center,r=230;
+  status.style.opacity=progress(t,0,180);
+  const sweep=progress(t,130,1970),[cx,cy]=artwork.status.center,r=230;
   if(sweep>=1)ringClip.setAttribute('d',`M0 0H498V568H0Z`);
   else if(sweep<=0)ringClip.setAttribute('d','M0 0');
   else{
@@ -81,78 +84,81 @@
    ringClip.setAttribute('d',`M${cx} ${cy}L${cx+Math.cos(start)*r} ${cy+Math.sin(start)*r}A${r} ${r} 0 ${arc>Math.PI?1:0} 1 ${cx+Math.cos(angle)*r} ${cy+Math.sin(angle)*r}Z`);
   }
   numberCounter.textContent=`${Math.round(67*sweep)}%`;
-  const settledNumber=progress(t,3080,120);
+  const settledNumber=progress(t,2100,120);
   numberCounter.style.opacity=1-settledNumber;
   numberLayer.style.opacity=settledNumber;
-  comparison.style.opacity=progress(t,2100,180);
+  comparison.style.opacity=progress(t,0,180);
   // Both curves share the status sweep and counter's progress, with no stagger.
   lines.forEach(line=>{line.path.style.strokeDashoffset=line.length*(1-sweep);line.layer.style.opacity=sweep>0?1:0});
   stage.dataset.lcmdTime=Math.round(t);
-  stage.dataset.lcmdPhase=t<2100?'planning':'status-comparison';
+  stage.dataset.lcmdPhase='planning-status-comparison';
  }
- function exposure(){
-  // Use the actual dashboard rather than the heading/large enclosing section.
-  const r=originals[0].getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight;
-  const width=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0));
-  const height=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));
-  const possible=Math.min(r.width,vw)*Math.min(r.height,vh);
-  const b=stage.getBoundingClientRect();
-  return {eligible:possible>0&&width*height/possible>=.5,visible:b.bottom>0&&b.top<vh&&b.right>0&&b.left<vw};
+ // The extra height is ordinary document scroll space. No input events are intercepted.
+ function measure(){
+  // Reserve room for the description as well as the artwork in the pinned viewport.
+  const chrome=hero.offsetHeight-stage.offsetHeight;
+  const available=innerHeight-32-copy.offsetHeight-chrome;
+  const enabled=!preference.matches&&available>=140;
+  track.classList.toggle('lcmd-scroll-enabled',enabled);
+  stage.style.maxWidth=enabled?`${Math.min(980,available*1.58)}px`:'';
+  stage.classList.toggle('lcmd-active',enabled);
+  layout();
  }
- function cancelDwell(){clearTimeout(dwell);dwell=0;dwellStart=0}
- function pause(){cancelAnimationFrame(raf);raf=0;previous=null;if(started&&!finished)stage.dataset.lcmdState='paused'}
- function dispose(){
-  cancelDwell();pause();observer?.disconnect();resizeObserver?.disconnect();
-  window.removeEventListener('scroll',check);window.removeEventListener('resize',resized);
-  document.removeEventListener('visibilitychange',check);window.removeEventListener('pageshow',check);
+ function update(){
+  raf=0;
+  if(!ready||failed)return;
+  if(needsLayout){measure();needsLayout=false}
+  const reduced=preference.matches;
+  const bounds=track.getBoundingClientRect();
+  const distance=track.offsetHeight-pin.offsetHeight;
+  const top=parseFloat(getComputedStyle(pin).top)||0;
+  const p=!track.classList.contains('lcmd-scroll-enabled')?1:clamp((top-bounds.top)/Math.max(1,distance));
+  const t=p*TOTAL;
+  if(t!==lastTime){render(t);copy.style.opacity=String(p);lastTime=t}
+  stage.dataset.lcmdState=reduced?'reduced-motion':p===0?'ready':p===1?'complete':'scrubbing';
  }
- function complete(reason='finished'){
-  finished=true;dispose();stage.classList.remove('lcmd-active');views.forEach(el=>el.remove());views=[];
-  stage.dataset.lcmdState=reason;stage.dataset.lcmdTime=TOTAL;stage.dataset.lcmdPhase='complete';
+ function schedule(){if(!failed&&!raf)raf=requestAnimationFrame(()=>{try{update()}catch{fallback()}})}
+ function resized(){needsLayout=true;schedule()}
+ function fallback(){
+  failed=true;cancelAnimationFrame(raf);raf=0;
+  resizeObserver?.disconnect();
+  window.removeEventListener('scroll',schedule);window.removeEventListener('resize',resized);
+  window.removeEventListener('pageshow',resized);document.removeEventListener('visibilitychange',schedule);
+  stage.classList.remove('lcmd-active');views.forEach(el=>el.remove());views=[];
+  copy.style.removeProperty('opacity');stage.style.removeProperty('max-width');
+  if(track){track.replaceWith(hero,copy);track=null}
+  stage.dataset.lcmdState='static-error';
  }
- function tick(now){
-  raf=0;if(finished)return;
-  if(document.hidden||!exposure().visible){pause();return}
-  if(previous!==null)elapsed+=now-previous;
-  previous=now;
-  try{render(Math.min(TOTAL,elapsed))}catch{complete('static-error');return}
-  if(elapsed>=TOTAL){complete();return}
-  raf=requestAnimationFrame(tick);
+ function motionChanged(){
+  if(!ready||failed)return;
+  lastTime=-1;resized();
  }
- function resume(){if(raf||finished)return;previous=null;stage.dataset.lcmdState='playing';raf=requestAnimationFrame(tick)}
- function check(){
-  if(finished)return;
-  if(preference.matches){complete('reduced-motion');return}
-  const e=exposure();
-  if(started){if(document.hidden||!e.visible)pause();else resume();return}
-  if(!ready||document.hidden||!e.eligible){cancelDwell();return}
-  if(!dwell){dwellStart=performance.now();dwell=setTimeout(()=>{
-   dwell=0;
-   // Assets, active tab and geometry are checked again after continuous dwell.
-   if(!ready||document.hidden||preference.matches||!exposure().eligible||performance.now()-dwellStart<200){check();return}
-   started=true;cancelDwell();resume();
-  },210)}
- }
- function resized(){layout();check()}
  function decode(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>img.decode().then(resolve,reject);img.onerror=reject;img.src=url})}
  async function prepare(){
   stage.dataset.lcmdState='loading';
-  if(preference.matches){complete('reduced-motion');return}
   try{
-   // There is no readiness timeout that silently spends the one-shot trigger.
+   // Keep the static artwork and normal page flow until all layers are ready.
    const urls=Object.values(artwork).flatMap(a=>[a.base,a.ring,...(a.lines||[])]).filter(Boolean);
    await Promise.all([...urls,...originals.map(img=>img.src)].map(decode));
    await Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(link=>link.sheet?Promise.resolve():new Promise(resolve=>{link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true})})));
    if(!document.querySelector('link[href*="lcmd-motion.css"]')?.sheet)throw new Error('LCMD stylesheet unavailable');
-   if(finished||preference.matches){complete('reduced-motion');return}
-   alignProjectLink();build();ready=true;stage.classList.add('lcmd-active');stage.dataset.lcmdState='armed';
-   observer=new IntersectionObserver(check,{threshold:[0,.25,.5,.75,1]});observer.observe(originals[0]);observer.observe(stage);
-   if('ResizeObserver' in window){resizeObserver=new ResizeObserver(resized);resizeObserver.observe(stage)}
-   window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',resized,{passive:true});
-   document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);
-   check();
-  }catch{complete('static-error')}
+   build();
+   track=document.createElement('div');track.className='lcmd-scroll-track';
+   pin=document.createElement('div');pin.className='lcmd-pin';
+   hero.before(track);track.append(pin);pin.append(hero,copy);
+   ready=true;motionChanged();
+   if('ResizeObserver' in window){
+    resizeObserver=new ResizeObserver(resized);
+    resizeObserver.observe(stage);resizeObserver.observe(copy);resizeObserver.observe(track);
+   }
+   window.addEventListener('scroll',schedule,{passive:true});
+   window.addEventListener('resize',resized,{passive:true});
+   window.addEventListener('pageshow',resized);
+   document.addEventListener('visibilitychange',schedule);
+   document.fonts?.ready.then(resized);
+   alignProjectLink();resized();
+  }catch{fallback()}
  }
- preference.addEventListener('change',()=>{if(preference.matches)complete('reduced-motion')});
+ preference.addEventListener('change',motionChanged);
  prepare();
 })();
