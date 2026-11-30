@@ -133,3 +133,28 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
   .feature .case-actions > .cut-cta { position: relative; }
   .feature .project-copy .case-actions summary { max-width: 100%; }
 }
+
+/* Short sections make the expanded LCMD case easier to scan. */
+.feature .project-copy .case-section {
+  margin-top: 24px;
+}
+.feature .project-copy .case-section h4 {
+  margin: 0 0 8px;
+  color: #211b29;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.feature .project-copy .case-section p,
+.feature .project-copy .disclosure-content .case-section p {
+  margin: 0;
+  max-width: 70ch;
+  line-height: 1.75;
+}
+.feature .project-copy .case-section p + p,
+.feature .project-copy .disclosure-content .case-section p + p {
+  margin-top: 12px;
+}
+.feature .project-copy .case-section + .case-result {
+  margin-top: 24px;
+}
