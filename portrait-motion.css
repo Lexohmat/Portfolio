@@ -1,8 +1,8 @@
-/* One image coordinate system keeps the moving eyes registered with the print. */
+/* One image coordinate system keeps the moving hand and eye strip registered with the print. */
 #about .portrait.portrait-collage{background:#a485ff;isolation:isolate}
-#about .portrait-collage::before{display:none}
+#about .portrait-collage::before,#about .portrait-collage::after{display:none}
 #about .portrait-collage .portrait-art{position:absolute;inset:0;width:100%;height:100%;display:block}
-#about .portrait-collage .portrait-eyes{transform:translateX(0);transition:none}
+#about .portrait-collage .portrait-moving-layer{transform:translateX(0);transition:none}
 .portrait-scroll-track{position:relative;min-width:0}
 .portrait-scroll-track.is-active::after{content:"";display:block;height:clamp(320px,55svh,560px)}
 main>.portrait-scroll-track.is-active>#about{position:sticky;top:16px;margin-top:0}
@@ -13,5 +13,5 @@ main>.portrait-scroll-track+section{margin-top:var(--section-space,80px)}
 @media(prefers-reduced-motion:reduce){
  .portrait-scroll-track.is-active::after{display:none}
  main>.portrait-scroll-track.is-active>#about{position:relative;top:auto}
- #about .portrait-collage .portrait-eyes{transform:none!important}
+ #about .portrait-collage .portrait-moving-layer{transform:none!important}
 }
