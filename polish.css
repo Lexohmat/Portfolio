@@ -237,3 +237,103 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
 .feature.website-projects { margin-top: 24px; }
 .feature.website-projects .project-copy { border-radius: 16px; }
 .feature.website-projects .case-actions summary { max-width: 100%; }
+
+/* Shared spacing rhythm for headings, copy, cards and disclosures. */
+:root {
+  --space-label: 8px;
+  --space-copy: 12px;
+  --space-action: 16px;
+  --space-block: 24px;
+  --space-heading: 32px;
+  --space-project: clamp(48px, 6vw, 64px);
+  --card-pad: 28px;
+  --case-pad-y: 24px;
+  --case-gap: 24px 32px;
+}
+header { margin-bottom: var(--space-project); }
+.section-top { padding-block: var(--space-block); }
+.principles { padding-block: var(--space-block); gap: var(--space-action); }
+.section-heading { gap: var(--space-block); margin-bottom: var(--space-heading); }
+.section-heading p { margin: 0; line-height: 1.5; }
+#tools .eyebrow { margin-bottom: var(--space-label); }
+.intro h2 { margin: 0 0 var(--space-block); }
+.intro p { margin: 0; }
+.intro p + p { margin-top: var(--space-action); }
+.intro .cut-cta { margin-top: var(--space-block); }
+.skills-grid, .project-grid { gap: var(--space-block); }
+.skill, .project-body { padding: var(--card-pad); }
+.skill-icon { margin-bottom: var(--space-action); }
+.skill h3, .project-body h3 { margin: 0 0 var(--space-copy); }
+.skill p, .project-body p { margin: 0; line-height: 1.65; }
+.feature.dreso { margin-top: var(--space-project); }
+.wordpress-heading { margin: var(--space-project) 0 var(--space-block); }
+.wordpress-heading h3 { margin: 0 0 var(--space-label); }
+.wordpress-heading p { margin: 0; line-height: 1.5; }
+.feature.website-projects { margin-top: var(--space-block); }
+.feature .project-copy,
+.feature:first-of-type .project-copy,
+.feature.lcmd-project .project-copy.lcmd-copy {
+  padding: var(--case-pad-y) var(--content-pad);
+  gap: var(--case-gap);
+}
+.feature .project-copy .case-title,
+.feature.lcmd-project .lcmd-copy .case-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-label);
+}
+.feature .project-copy .case-title h3,
+.feature:first-of-type .project-copy .case-title h3,
+.feature.lcmd-project .lcmd-copy .case-title h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+.feature .project-copy .case-meta,
+.feature.lcmd-project .lcmd-copy .case-meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+.feature .project-copy .case-info > p { margin: 0; line-height: 1.5; }
+.feature .project-copy .case-actions,
+.feature.lcmd-project .lcmd-copy .case-actions { margin-top: var(--space-action); }
+.feature .project-copy .case-actions summary { padding-block: 12px; }
+.feature .project-copy .case-section { margin-top: var(--space-block); }
+.feature .project-copy .case-section h4 { margin: 0 0 var(--space-label); }
+.feature .project-copy .disclosure-content .case-section p { margin: 0; }
+.feature .project-copy .disclosure-content .case-section p + p { margin-top: var(--space-copy); }
+.feature .project-copy .disclosure-content .case-result {
+  margin: var(--space-block) 0 0;
+  padding: var(--space-action) 20px;
+}
+.feature .dreso-art { padding-block: var(--space-block); }
+.dreso-art h3 { margin: 0 0 var(--space-block); }
+#tools #toolgroups { gap: var(--space-block) var(--space-heading); }
+#tools .tool-row { padding-top: var(--space-block); gap: var(--space-action); }
+#tools .tool-list { gap: var(--space-label); }
+#tools .tool-list .tool-item {
+  padding: 10px 12px;
+  min-height: 48px;
+  line-height: 1.4;
+}
+footer { margin-top: var(--space-project); padding-block: var(--space-block); gap: var(--space-action); }
+@media (max-width: 1024px) {
+  :root { --case-gap: 20px; }
+}
+@media (max-width: 600px) {
+  :root {
+    --card-pad: 24px;
+    --space-block: 20px;
+    --space-heading: 24px;
+    --case-pad-y: 20px;
+    --case-gap: 20px;
+  }
+  header { margin-bottom: var(--space-heading); }
+  .section-heading { gap: var(--space-copy); }
+  .feature .lcmd-art, .feature .dreso-art { padding-inline: var(--content-pad); }
+  .feature .project-copy .disclosure-content .case-result { padding: var(--space-action); }
+}
+@media (max-width: 360px) {
+  :root { --card-pad: 20px; }
+}
