@@ -232,3 +232,8 @@ footer{font-size:14px;color:#a7a4ad;margin-top:32px}footer a{padding:8px 0;min-h
   #tools .tool-list .tool-item { padding: 8px; gap: 7px; }
   #tools .tool-list .tool-item { font-size: 13px; overflow-wrap: anywhere; }
 }
+
+/* Shared website case uses the featured case layout and disclosure behavior. */
+.feature.website-projects { margin-top: 24px; }
+.feature.website-projects .project-copy { border-radius: 16px; }
+.feature.website-projects .case-actions summary { max-width: 100%; }

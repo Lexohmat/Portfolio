@@ -90,8 +90,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else queueMicrotask(startScrollMotion);
 const editorialStyles=document.createElement('link');editorialStyles.rel='stylesheet';editorialStyles.href='editorial.css';document.head.append(editorialStyles);
 const accentStyles=document.createElement('link');accentStyles.rel='stylesheet';accentStyles.href='accent.css';document.head.append(accentStyles);
-const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=tools-text-2';document.head.append(polishStyles);
-document.querySelectorAll('.feature').forEach(feature=>{
+const polishStyles=document.createElement('link');polishStyles.rel='stylesheet';polishStyles.href='polish.css?v=shared-case-1';document.head.append(polishStyles);
+document.querySelectorAll('.feature:not(.website-projects)').forEach(feature=>{
  const copy=feature.querySelector('.project-copy'),art=feature.querySelector('.lcmd-art,.dreso-art');
  const label=document.createElement('div');label.className='case-title';const meta=copy.querySelector('.eyebrow');meta.className='case-meta';if(art.matches('.lcmd-art')){feature.classList.add('lcmd-project');copy.classList.add('lcmd-copy');label.append(meta,copy.querySelector('h3'))}else{label.append(meta,copy.querySelector('h3'))};
  const info=document.createElement('div');info.className='case-info';info.append(copy.querySelector(':scope > p'));
@@ -99,8 +99,6 @@ document.querySelectorAll('.feature').forEach(feature=>{
  copy.querySelector('.tags')?.remove();
  info.append(actions);copy.replaceChildren(label,info);
 });
-const shared=document.querySelector('.shared');shared.querySelector('summary').textContent='Projekt im Detail';
-const sharedTitle=document.createElement('span');sharedTitle.className='shared-label';sharedTitle.textContent='Drei Projekte. Von der Konzeption bis zur Pflege.';shared.before(sharedTitle);
 document.querySelectorAll('.eyebrow').forEach(el=>{if(!el.closest('#tools'))el.remove()});
 // Image-only lightbox with a persistent, accessible close target.
 viewer.querySelector('.close').innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
